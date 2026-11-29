@@ -4,6 +4,7 @@ import './App.css'
 import Home from './pages/Home'
 import Explore from './pages/Explore'
 import DestinationDetails from './pages/DestinationDetails'
+import PlaceOverview from './pages/PlaceOverview'
 import Login from './pages/Login'
 
 function App() {
@@ -13,7 +14,6 @@ function App() {
   const [user, setUser] = useState(null)
 
   function handleNavigate(nextPage) {
-    console.log("handleNavigate received:", nextPage);
     if (nextPage === 'about' || nextPage === 'destinations') {
       setPage('home')
 
@@ -30,9 +30,10 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  // Any search (city, country, "City, Country") opens the place page
   function handleSearch(query) {
     setSearchQuery(query)
-    setPage('explore')
+    setPage('place')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -53,12 +54,23 @@ function App() {
     setPage('home')
   }
 
-  
   if (page === 'login') {
     return (
       <Login
         onNavigate={handleNavigate}
         onLoginSuccess={handleLoginSuccess}
+      />
+    )
+  }
+
+  if (page === 'place') {
+    return (
+      <PlaceOverview
+        query={searchQuery}
+        onNavigate={handleNavigate}
+        onSearch={handleSearch}
+        user={user}
+        onLogout={handleLogout}
       />
     )
   }
